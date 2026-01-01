@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON RIFT: ASCENDANCE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="root"></div>
+    <div class="scanlines"></div>
+    <script>
+      // Check if ES modules are supported and if we're using file:// protocol
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML = `
+          <div style="color: white; padding: 40px; font-family: Arial; text-align: center; max-width: 600px; margin: 100px auto;">
+            <h1 style="color: #22d3ee; margin-bottom: 20px;">⚠️ Web Server Required</h1>
+            <p style="margin-bottom: 20px;">This application uses ES modules and requires a web server to run.</p>
+            <p style="margin-bottom: 30px;">Please use one of these options:</p>
+            <div style="text-align: left; background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+              <p><strong>Option 1: Python</strong></p>
+              <code style="display: block; background: rgba(0,0,0,0.5); padding: 10px; margin-top: 10px; border-radius: 5px;">
+                python -m http.server 8000
+              </code>
+              <p style="margin-top: 15px;">Then open: <code style="color: #22d3ee;">http://localhost:8000</code></p>
+            </div>
+            <div style="text-align: left; background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 10px;">
+              <p><strong>Option 2: Node.js (npx)</strong></p>
+              <code style="display: block; background: rgba(0,0,0,0.5); padding: 10px; margin-top: 10px; border-radius: 5px;">
+                npx serve .
+              </code>
+            </div>
+          </div>
+        `;
+      } else {
+        // Load the module script
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'main.js';
+        script.onerror = function() {
+          document.getElementById('root').innerHTML = `
+            <div style="color: white; padding: 40px; font-family: Arial; text-align: center;">
+              <h1 style="color: #ec4899;">Error Loading Application</h1>
+              <p>Please check the browser console for details.</p>
+            </div>
+          `;
+        };
+        document.body.appendChild(script);
+      }
+    </script>
+</body>
+</html>
+
+
